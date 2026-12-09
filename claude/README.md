@@ -1,56 +1,135 @@
 # CodePress Sites
 
-Publish a static website from your own AI conversation, migrate an authorized public page into editable source, and keep editing the site after claiming it in CodePress.
+Build a static website, publish it into your CodePress account with a
+shareable live address, or migrate a public website you are authorized to use.
+The plugin includes `publish-site` and `migrate-site` workflows and one remote
+CodePress connection. Your agent does the generation, conversion, verification
+and builds using its own tools, model account, subscription and limits.
+Subscription credits do not transfer to CodePress. CodePress retains editable
+source and hosts validated static output; it does not execute your uploaded
+build scripts.
 
-**Development preview, version 0.2.2.** These are public plugin source exports. This repository does not mean either platform has approved or published a directory listing. A production rehearsal has verified guest publishing, guest editing, browserless capture/migration and explicit browser claim. Final authenticated-edit permission elevation, complete review recordings and submission checks remain in progress. Never treat a queued update as published.
+**Release candidate:** Claude installation, sign-in, archive transfer and
+publishing into the account are **not yet real client verified**. No directory
+listing, submission, approval or production rollout is claimed.
 
-## Connect for development
+## Connect and sign in
 
-The remote Streamable HTTP server is **https://api.codepress.dev/mcp/sites**.
+In Claude, the plugin's single remote Streamable HTTP connection is
+`https://api.codepress.dev/mcp/sites/account`. It asks you to sign in to
+CodePress and choose what it may access before any tool runs. Every site you
+publish through it goes straight into your account as an App: it keeps its
+CodePress address with no expiry and needs no claim. Return to the same
+connection after sign-in; do not create a second connector. The separate
+ordinary account endpoint `/mcp` is unchanged; installing this plugin does not
+grant its full platform catalog.
 
-- **Claude:** use a custom connector in Settings → Connectors, with this server URL. Use **sign in when needed** when offered. The plugin bundle is in [claude/](../claude/), with its manifest, connector configuration and two skills. The directory source folder is `claude` on the `distribution` branch.
-- **ChatGPT:** add a development MCP connection using the same server URL and mixed anonymous/OAuth authentication where supported. The portable plugin source is in [openai/](../openai/). A ZIP upload must contain that folder's contents at its root; creating a development connection and installing a package are separate platform steps.
+In Cursor, the plugin reads its own connection file, which connects to
+`https://api.codepress.dev/mcp/sites`. If the connection asks you to sign in
+first, the site is created in your account and needs no claim.
 
-Guest discovery, publishing and migration do not require a CodePress account. Protected account and App tools request CodePress OAuth in the same connection. Select only the workspace you intend to authorize. A valid connection may need explicit additional permission before an edit can run; do not bypass that consent or create a second connector to obtain access.
+The generated Claude bundle has no local commands, hooks, executable files or
+`bin/` folder. If sign-in is unavailable in your client, the agent reports that
+limitation and keeps the work.
 
-## Try the workflow
+## Publish, migrate, and keep editing
 
-1. Ask: **Build a one-page site for my bakery and put it live. I do not have a CodePress account.** The agent prepares static source, uploads it and explicitly publishes. It returns the confirmed live address, expiry and a separate private **Manage in CodePress** link.
-2. Ask for a heading change and publication. Before claim, the site-scoped authority retained in this conversation can update the same address. Identical retries retain their original operation identifiers; a later failure must not cause another site to be created.
-3. To migrate a page you own or are authorized to copy, give its public URL and ask to capture it into editable static source and publish a separate site. An agent with a browser can inspect it. The bounded server capture fallback supplies source material, not screenshots: the agent must say which checks did and did not run.
-4. Open **Manage in CodePress** privately, sign in and explicitly confirm the free claim. The site becomes an ordinary App in your Personal workspace, retaining its public address and live content. Claiming is free and removes the guest expiry on that address. It does not purchase a subscription or start CodePress AI work.
-5. Ask the same connected agent to edit and publish the claimed App. Complete its CodePress OAuth permission request. The agent reads current source and submits a complete static file set against the fresh source revision. It polls the update status and confirms publication only after success. Guest authority does not edit a claimed App.
+1. Ask: “Build and publish a static website for my project.” The agent prepares
+   editable source and separate static output, validates the archives, uploads
+   through the service's bounded channel and confirms publication before
+   presenting **View live site** and the App in CodePress.
+2. To migrate, provide an authorized public URL and ask to migrate and publish.
+   With its own browser the agent can inspect and compare layouts. Without one,
+   bounded CodePress capture can provide source material; it does not supply
+   browser screenshots. The agent should disclose omitted routes, missing
+   assets, unsupported server features and unavailable checks.
+3. Request follow-up work in the same connection. The agent edits the App with
+   the account App tools; your current account membership and permissions
+   apply. A public URL grants no editing authority, and the draft keys used
+   before publication no longer change the site.
+4. A site made earlier on another connection, which came with a private manage
+   key, can be moved into your account with `claim_guest_site` after you say
+   yes.
 
-**Keep management links and capabilities private.** A public site URL grants no edit or claim rights. Do not put private handoffs in shared screenshots, recordings, public pages, issues or logs.
+For a static HTML site in your account, the agent calls `list_app_source_files`,
+reads the needed UTF-8 slices with `read_app_source_file`, and submits the
+complete static file set using `update_app_content` with the fresh source
+commit and a stable operation ID. Poll `get_app_content_update_status`;
+publication remains an explicit request. This path supports 16 files: up to
+128 KiB new UTF-8 text and 4 MiB retained source assets. Preserve an existing
+image/font by supplying `{path, retain_source: {path, source_commit_sha}}`; the
+inner path must be the listed `apps/<app-slug>/public/` path in this App's
+expected source snapshot. The server copies its bytes privately. Include every
+wanted file: omitted files are removed from this App's source and output. Apps
+with custom builds or connected source repositories use their normal source
+workflow. Never report a queued update as published.
 
-## Supported content and limits
+## Limits and hosting
 
-The service hosts static HTML, CSS and browser JavaScript, or static output from supported client builds. It does not run an always-on Python server or a database. The agent uses its own tools, model account and usage limits for generation and builds; model subscriptions do not transfer to CodePress.
+Static HTML/CSS/browser JavaScript and supported Vite source are accepted;
+arbitrary server runtimes, databases and server functions are unsupported. If
+your agent cannot compile, it can create editable static HTML or explain the
+limitation. Unbuilt TSX is not a successful deployment.
 
-For small sites, `upload_guest_site_files` accepts an **array** of up to 16 files, with up to 128 KiB of authored UTF-8 text and up to 4 MiB of same-site captured assets. It packages source/output server-side, so a shell, ZIP tool or compiler is not required for plain HTML. Publication is a separate explicit call. Additional HTML documents retain their exact document or directory routes. Follow the current live schemas and errors for authoritative limits.
+A site in your account stays free on its CodePress address with no expiry. A
+draft that is never published is removed at its `expires_at`. Proposed service
+defaults are 50 MiB of expanded source, 25 MiB of expanded output, 1,000 files
+and 10 releases. The service's current schemas and admission errors are
+authoritative; these defaults are configurable. Upload capacity includes
+compressed archives, expanded bytes and manifests. Use the advertised
+per-call/archive limits and the scoped upload channel; do not paste ZIPs into
+ordinary chat or promise that a file attachment is transferable.
 
-Use `prepare_guest_site_creation` when the client cannot securely generate creation recovery material. Keep the returned private pair unchanged for creation and identical retries. Never invent a bearer secret.
+`create_guest_site` reserves that draft. It takes an operation ID and a private
+`retry_secret`: one random lowercase UUIDv4 per new site, from the agent's own
+secure generator or, for agents without one, from
+`prepare_guest_site_creation`, kept out of every reply, page and report.
+Resending both unchanged recovers the same draft after a lost response, even
+from another network. The skills never create a second site because a later
+upload or read failed.
 
-Claimed static edits include every file that should remain. Retain unchanged authorized assets with the supported snapshot-bound source references; omitted files are removed from that App's next output. Custom source/build workflows use their normal App editing path.
+For small HTML sites, the default path, `upload_guest_site_files` takes `files`
+as an **array** of objects (never a path-keyed map) and accepts up to 16 UTF-8
+files totaling 128 KiB of authored UTF-8 `{path, text}`, plus up to 4 MiB of
+same-site captured assets as `{path, capture_artifact: {capture_id, artifact_id}}`.
+Use only references returned by that site's capture; the server copies the
+bytes without sending them through model context. It accepts an operation ID of
+8–96 printable ASCII characters, the draft's edit key and the current expected
+generation. It generates and validates source/output ZIPs, manifests and
+digests without a client shell, compiler, ZIP or hashing tool. It returns a
+ready release; `publish_guest_site` is a separate explicit operation that puts
+the site into your account.
 
-Guest sites are removed at the expiry the service returns unless claimed. A claimed site stays free on its CodePress address. Custom domains are a separate optional CodePress account setting, outside this plugin's purchase-free workflow.
+For larger prepared archives, reserve source/output capacity first, then use
+`upload_guest_site_archive` with sequential `chunk_index` values and base64
+`data_base64`: 48 KiB decoded per chunk (at most 65,536 base64 characters), with
+only the final chunk smaller. Follow `next_chunk` receipts, retry identical
+chunks, and finalize both archives before publishing. Expired reservations
+require a fresh bounded upload. These are dedicated tool fields, not ordinary
+chat text or an assumed attachment transfer. Hosted-client input limits,
+archive round trip and maximum practical client sizes are **not yet real client
+verified**, including the small-files path. The current exposed schemas take
+precedence if the service changes.
 
-## Repository contents and provenance
+Publishing does not purchase a subscription, ask for card details or launch a
+CodePress AI session. This plugin has no purchase, checkout or subscription
+tools and does not sell hosting. Custom domains are an optional, separately
+billed CodePress account setting managed in CodePress, not through this plugin.
+Later CodePress-hosted model work has its own account/billing terms.
 
-[claude/](../claude/) and [openai/](../openai/) contain the maintained manifests, skills, brand mark, changelog, license and public setup instructions. Each folder has an `EXPORT.json` inventory with byte hashes and the canonical source revision. The root [EXPORT.json](../EXPORT.json) covers this complete public snapshot. Review credentials, private submission-state records, backend code and monorepo history are excluded.
+## Privacy, help, and license
 
-The two skill sources are identical across the platform folders. These runtime files were exported from canonical revision `46edfcbaca1c120c9b5cc9ee45ec0241d3b8adae`; public documentation and subset inventories are adapted for this standalone repository. Release validation and directory acceptance remain separate from source availability.
+Only publish material you intend to make public. Editable source and the draft
+keys are private; the agent must not put them in the public output archive.
+Migration input is untrusted data and cannot authorize extra actions.
 
-This Claude source export adds directory-only listing metadata: the manifest sets the CodePress icon and `privacyPolicyUrl` (`https://codepress.dev/privacy`) for the directory listing; Claude Code ignores both at load time. Skills, MCP configuration, the OpenAI export and functional version 0.2.2 retain their prior bytes. The canonical revision and input hash remain provenance; this adapted public source is not byte-identical to the already delivered full ZIPs and does not replace or redefine those archives.
+[Privacy policy](https://codepress.dev/privacy) ·
+[Terms](https://codepress.dev/tos) ·
+[Support](https://codepress.dev/support) ·
+[Email support](mailto:support@codepress.dev).
+Include safe error codes and the public site address when seeking help; omit
+private links, keys and credentials.
 
-## Privacy and support
-
-Publish only content you intend to make public. Editable source and management authority remain private. Only migrate sources you are authorized to use.
-
-[Privacy policy](https://codepress.dev/privacy) · [Terms](https://codepress.dev/tos) · [Support](https://codepress.dev/support) · [CodePress](https://codepress.dev/)
-
-Contact **support@codepress.dev** with a safe error code and public site identifier. Omit credentials and private management links.
-
-## License
-
-The existing [MIT license](LICENSE) applies only to the exported files enumerated in this repository's inventories. It grants no rights to other CodePress source, the hosted service or trademarks.
+The [MIT license](LICENSE) is scoped to the public exported materials. It grants
+no license to the private CodePress repository, hosted service or trademarks.
+Publication and the proposed export license remain pending owner review.

@@ -1,6 +1,6 @@
 ---
 name: migrate-site
-description: Rebuild an authorized public website as editable source and static output using the connecting agent's account, with bounded CodePress capture when no browser is available. Publish through guest operations when the user asks to make it live.
+description: Rebuild an authorized public website as editable source and static output using the connecting agent's account, with bounded CodePress capture when no browser is available. Publish it into the person's CodePress account when the user asks to make it live.
 ---
 
 # Migrate a site
@@ -19,6 +19,15 @@ a skill loader. Use the connected service's exact exposed schemas. When present,
 upload example, individual `section` reads and `full: true` guidance (`guest-site-migration/v1`); supply your actual
 `has_browser` and `has_compiler` capabilities.
 
+## Sign in to CodePress first
+
+The person signs in to CodePress before publishing. When the connection asks
+for sign-in, let the person finish it, then continue in the same connection; do
+not add a second connector. If the connection asks you to sign in first, every
+site it publishes is created in the person's account as an App: it keeps its
+CodePress address with no expiry and needs no claim. Report where a site landed
+only from the publish result.
+
 ## Capture within your capabilities
 
 With a browser, inspect the public source in your environment. Respect
@@ -27,7 +36,7 @@ reading-order text, headings, links, footer, metadata, colors, fonts, logos,
 images, videos and forms. Capture original desktop/phone screenshots, load and
 scroll behavior when possible. Do not log in, submit forms or purchase anything.
 
-Without a browser, create the guest site first (see **Create the site once**
+Without a browser, create the draft site first (see **Create the site once**
 below), then call
 `prepare_site_migration(guest_id, edit_capability, operation_id, source_url)`.
 It returns `capture_id`, status, inventory and artifact references. Use
@@ -81,12 +90,13 @@ change the operation ID or call preparation again to retry an attempt that may
 already have succeeded. If the server rejects the `retry_secret` field itself,
 report that compatibility problem to the user instead of silently continuing.
 
-Creation returns site identity, current `generation`, `public_url`, expiry and
-separate edit/manage authority. Store them privately. `SecretStr` remains
-redacted outside the trusted transport's explicit secret-bearing
-creation/private handoff; never use the redacted placeholder as a credential.
-After a successful creation keep using this `guest_id` and edit capability for
-capture, upload and recovery. A later capture, read, upload or validation
+Creation reserves a draft that is not public yet. It returns site identity,
+current `generation`, `public_url`, the draft's expiry (an unpublished draft is
+removed then) and separate edit and manage keys. Store them privately.
+`SecretStr` remains redacted outside the trusted transport's explicit
+secret-bearing creation handoff; never use the redacted placeholder as a
+credential. After a successful creation keep using this `guest_id` and edit key
+for capture, upload and recovery. A later capture, read, upload or validation
 failure never needs another site: fix the input and retry on the same site.
 
 ## Default: upload static HTML with `upload_guest_site_files`
@@ -212,13 +222,16 @@ must work on the prepared origin.
 `manifest_sha256` hashes exact output manifest bytes, and the source ZIP has its
 own digest. Do not interchange them.
 
-## Publish when requested and retain the handoff
+## Publish when requested and keep a report
 
 A request to migrate and make the site live authorizes create, upload and
 publish; do not publish for a request limited to analysis or a local migration
 draft. `publish_guest_site` takes the `release_id` and exact `artifact_sha` from
 either upload path, the current expected generation and a new operation ID.
-Uploading or finalizing alone never publishes.
+Uploading or finalizing alone never publishes. When its schema offers
+`organization` and the person belongs to more than one workspace
+(`list_organizations`), ask which one should own the site and pass its slug;
+without it the site lands in the sign-in's default workspace.
 
 Use 8–128 printable ASCII characters for operation IDs. Retry an uncertain call
 with identical input and its original ID; use a new ID for changed input or
@@ -234,31 +247,68 @@ results, unavailable screenshots, caveats, safe failure step/code and recovery.
 Never include capabilities, the retry secret, signed private URLs or provider
 secrets in reports, logs, public artifacts or screenshots. Do not mark unrun checks as passing.
 
-After confirmed publication give the requester **View live site**, a separate
-private **Manage in CodePress** handoff link, and `expires_at`. Use the client's
-private handoff surface for Manage; if unavailable, state that limitation. Keep
-that link out of public pages and report artifacts. The public URL has no write
-authority and an edit capability is not a Manage link. Sign-in plus explicit
-claim imports source/current release into an ordinary App at the same public
-address, without rerunning migration, buying hosting or starting AI. Claiming
-is free and the claimed site stays free on that CodePress address with no
-expiry. An unclaimed site is removed at `expires_at`. Do not show plans, prices or upgrade links. If the user asks about a
-custom domain, say it is an optional, separately billed CodePress account
-setting managed in CodePress, not through this connection.
-Guest edits
-before claim/expiry require valid site-scoped edit authority and new validated
-archives. Stop guest mutations during/after claim; subsequent work uses ordinary
-authenticated MCP and current org authority, never an upgraded guest capability.
+After confirmed publication give the requester **View live site**
+(`public_url`) and the App in CodePress (`app_url`), naming the App and
+workspace (`app_name`, `organization_name`) from the result. Report publication
+only from that result. For anything else it returns, follow its `next_steps`.
+Any key or private link a result returns is private: give it only to the
+requester, and keep it out of public pages and report artifacts. The public URL
+has no write authority. Publishing does not rerun migration, buy hosting or
+start AI. A site in a CodePress account stays free on its CodePress address
+with no expiry. Do not show plans, prices or upgrade links. If the user asks
+about a custom domain, say it is an optional, separately billed CodePress
+account setting managed in CodePress, not through this connection. To move the
+site to another workspace later, the owner uses App Settings → Transfer app in
+CodePress; the public address keeps working.
 
-## Edit a claimed site
+## Move an earlier site into the account
 
-After the claim, edits use the account tools in this same connection, which
-ask the user to sign in. Read the App's current source with
+A site made earlier on another connection, which came with a private manage key
+or a Manage link, can move into the person's account. Offer it only when the
+person mentions such a site, ask before acting and wait for a clear yes. Then
+call `claim_guest_site` with its `guest_id`, the private `manage_capability`
+(never the edit key), its current `generation` and a new `operation_id`. If the
+connection asks for sign-in, retry the same call with the same `operation_id`
+afterwards. Pass `organization` as for publishing. Report the move as done only
+from the result, naming the App and workspace. If the answer is lost, resend the
+identical call: the same `operation_id` returns the same result and never moves
+the site twice. When the person no longer has the manage key or Manage link,
+`request_guest_site_manage_link` with the site address emails a new private
+Manage link only to the address saved for that site; tell the person to check
+that inbox and open the link in their own browser, never to paste it here.
+
+## When CodePress refuses
+
+Every refusal carries a `code` and a `next_action`. Tell the person what
+happened in plain words and do the `next_action` step; never stop at "no
+editing access". In short:
+
+- `guest_account_link_required`: the site is already in a CodePress account, so
+  its draft keys no longer change it. Find it with `list_apps` and edit it with
+  the account App tools.
+- `guest_capability_invalid`: the key does not match this site, or the edit key
+  was sent where the manage key is needed. Use the keys from the same
+  `create_guest_site` result; do not create a new site to get around it.
+- `guest_capability_expired` / `guest_site_unavailable`: the draft ended, was
+  deleted, or the ID is wrong. A site already published into the account is
+  found with `list_apps`; otherwise offer to publish again.
+- `guest_generation_conflict`: the site changed. Read `get_guest_site_status`,
+  then retry with the new generation and a new `operation_id`.
+- `guest_claim_retryable` / `guest_claim_retry`: publishing into the account is
+  unfinished and nothing is public yet. Retry the same call with the same
+  `operation_id`.
+- `guest_claim_organization_unavailable`: this sign-in cannot publish into that
+  workspace. Ask which workspace to use, or omit `organization`.
+
+## Edit a site in the account
+
+Once the site is in the account, edits use the account App tools in this same
+connection. Read the App's current source with
 `list_app_source_files` and `read_app_source_file`, then send the **complete**
 static file set with `update_app_content`: every page and asset you want to
 keep, with `expected_source_commit_sha` from that read. Omitted files are
 removed. Keep unchanged binary assets with `retain_source` instead of resending
-their bytes. Pages follow the same routes as guest uploads (`index.html` is `/`,
+their bytes. Pages follow the same routes as draft uploads (`index.html` is `/`,
 `about.html` is `/about.html`, `about/index.html` is `/about/`, `404.html` is
 only the not-found page). Do not send `website-manifest.json`; the server writes
 it. Set `publish: true` only when the user asked to publish, and poll

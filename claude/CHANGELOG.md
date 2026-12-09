@@ -1,11 +1,81 @@
 # Release notes
 
-## 0.2.2 — candidate
+## 0.2.7 — candidate
+
+- The Claude build connects to `https://api.codepress.dev/mcp/sites/account`,
+  which asks the person to sign in to CodePress when it connects and publishes
+  every site straight into their account. Its plugin manifest names that one
+  server, and the plugin folder has no shared server list for Claude Code to
+  add.
+- The Claude build carries its own README and `publish-site` and
+  `migrate-site` skills, written for signing in before publishing, and leaves
+  out the ChatGPT submission notes.
+- Cursor reads its own server list, which still connects to
+  `https://api.codepress.dev/mcp/sites`.
+- ChatGPT and Codex are unchanged: the OpenAI ZIP keeps the same endpoint,
+  skills and README, with only the version and release notes changed.
+
+## 0.2.6 — candidate
+
+- The public export (the `plugins/codepress-sites` folder of
+  `quantfive/codepress-plugins`) no longer carries the ChatGPT and Codex
+  `plugin.json` and `mcp.json`; the Claude plugin directory refuses another
+  tool's server list from an unverified publisher. ChatGPT and Codex install
+  the OpenAI ZIP, which keeps both files with only the version and release
+  notes changed.
+- Adds a 1024 px square CodePress mark as the Claude directory listing icon.
+- Sign-in and the endpoint are unchanged from 0.2.5.
+
+## 0.2.5 — candidate
+
+- `claim_guest_site` is now `destructiveHint: true` (still not read-only, open
+  world and idempotent by `operation_id`). A claim ends the site's guest edit
+  key and Manage link and moves its public address to an App in the account,
+  and no tool undoes it. Clients that honour the hint ask before claiming,
+  which matches the skills' rule of claiming only on the person's yes. This
+  clears the OpenAI plugin portal finding on 0.2.4.
+- Every other tool was checked with the same test (does the call end, revoke or
+  replace something the person had, in a way the tools cannot take back); none
+  besides the claim changes.
+- Version 0.2.5 sits above the 0.2.4 uploaded to the OpenAI portal outside this
+  repository.
+
+## 0.2.3 — candidate
+
+- Audit all 28 public Sites MCP tools and correct their hints for public release
+  replacement, private report overwrite, upload finalization, linked content
+  preparation, guest creation and App updates.
+- Document each tool's four boolean hints and the behavior behind them in the
+  OpenAI reviewer inventory.
+- `create_guest_site` takes an optional `owner_email`. Both skills offer, before
+  the first create, to email the private Manage link to the person and send the
+  address only with their consent; the address receives the link once.
+- New protected tool `claim_guest_site` (scope `apps:write`): the signed-in
+  person keeps a guest site in their personal workspace from inside the chat,
+  using the site's private manage capability. Both skills offer it once after
+  the first publish and claim only on the person's yes.
+- `claim_guest_site` takes an optional `organization` (slug or id). Without it
+  the site lands in the sign-in's default workspace, or the account's primary
+  workspace; only an account with no workspace gets a new Personal workspace.
+  The result adds `app_name` (from the page's `<title>`, else `Site <id>`) and
+  `organization_name`. Both skills ask which workspace when the person has more
+  than one, and point to App Settings → Transfer app for moving it later.
+- Guest refusals now return a per-code `next_action` naming the concrete next
+  step, and `get_site_account_next_steps` lists the in-chat claim first.
+- New no-auth tool `request_guest_site_manage_link` (`site`) emails a fresh
+  Manage link for an unclaimed site to the address saved at creation, and only
+  there. Its answer is identical for every request. Both skills offer it when
+  the chat has lost the manage key and Manage link; the `next_action` for
+  `guest_capability_invalid` and `guest_site_unavailable`, and
+  `get_site_account_next_steps`, name it. Nothing asks the person to paste a
+  Manage link into the chat.
+
+## 0.2.2
 
 - Both skills lead no-compiler clients to `upload_guest_site_files` with a
   complete tool-argument example (`files: [{path, text}]`) and a separately
   labelled same-site captured-asset example (`capture_artifact: {capture_id,
-artifact_id}`), before the ZIP archive path. They state that `files` is an
+  artifact_id}`), before the ZIP archive path. They state that `files` is an
   array in tool arguments and that the path-keyed `files` maps belong only inside
   the ZIP manifests. Two real ChatGPT runs had sent the manifest map shape first.
 - Clients without a cryptographically secure generator call

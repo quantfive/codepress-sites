@@ -1,7 +1,7 @@
 {
   "name": "codepress-sites",
   "displayName": "CodePress Sites",
-  "version": "0.2.2",
+  "version": "0.2.7",
   "description": "Build and publish static websites, migrate authorized public sites, and manage a claimed site in CodePress.",
   "author": {
     "name": "CodePress",
@@ -9,12 +9,16 @@
     "url": "https://codepress.dev"
   },
   "homepage": "https://codepress.dev",
-  "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://codepress.dev/privacy",
   "license": "MIT",
   "keywords": [
     "websites",
     "static-hosting",
     "migration"
-  ]
+  ],
+  "mcpServers": {
+    "codepress-sites": {
+      "type": "http",
+      "url": "https://api.codepress.dev/mcp/sites/account"
+    }
+  }
 }

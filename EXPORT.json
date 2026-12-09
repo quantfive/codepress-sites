@@ -1,9 +1,9 @@
 {
   "format": "codepress-sites-public-source",
-  "version": "0.2.2",
-  "source_revision": "46edfcbaca1c120c9b5cc9ee45ec0241d3b8adae",
+  "version": "0.2.7",
+  "source_revision": "4f903018bc78fbfc11375992390d15f0d490b5b4",
   "license": "MIT; exported materials only; no trademark rights",
-  "note": "Public source snapshot with directory-only Claude manifest icon/privacy metadata and the existing unmodified 512px brand PNG; documentation and inventories adapted accordingly. Canonical source_revision remains provenance, not identity with delivered full ZIPs; those archives and the OpenAI payload are unchanged. No backend, private history, review-state records or credentials.",
+  "note": "The claude folder is the Claude build of CodePress Sites 0.2.7, copied unchanged from the monorepo builder's output at source_revision. The root README and this inventory are written for this repository. No backend, private history or credentials.",
   "files": [
     {
       "path": "LICENSE",
@@ -12,33 +12,28 @@
     },
     {
       "path": "README.md",
-      "bytes": 7256,
-      "sha256": "4eb46c43184392c6b73b41ebccec775fb99ae9f70cfbd59c225218d70311ad31"
+      "bytes": 2156,
+      "sha256": "e8ff93b7037d011192e9ede7640874b213ea31372e15055ffabd585db6d4a65e"
     },
     {
       "path": "claude/.claude-plugin/icon.png",
-      "bytes": 13081,
-      "sha256": "9cebfc1f18b4eaeb4452a3b7bc5fdbb4c437e0d59b066c22376a37d383eacafb"
+      "bytes": 15911,
+      "sha256": "ea1470bdf88b97ba609cbb070fcf83c6f3f12c120599c7554d6c4cf9c7dd4f57"
     },
     {
       "path": "claude/.claude-plugin/plugin.json",
-      "bytes": 563,
-      "sha256": "8348d4677ebda6b6765e3c7e7c06dda1f2f563a944719072a5b18798664242c7"
-    },
-    {
-      "path": "claude/.mcp.json",
-      "bytes": 130,
-      "sha256": "e48fd27822abe8c8c0b0f904df9c1a7a9342505bcc44365d0247fdc88097d804"
+      "bytes": 604,
+      "sha256": "89eead0a826a34570032f7ec2939676416b3d4f32fd2377d6de6a975310d6676"
     },
     {
       "path": "claude/CHANGELOG.md",
-      "bytes": 5796,
-      "sha256": "430a7ea23663a858da282689f217daf5bdb91fbddc0c3f95cab4e31834a8a493"
+      "bytes": 9784,
+      "sha256": "6c3779b7fdbfdaefc60154acacd9b418db553a4ddda7628d404e1a436baf2a23"
     },
     {
       "path": "claude/EXPORT.json",
-      "bytes": 2179,
-      "sha256": "c3105760fb6acea470abcec3be86f4fce9e83aa8ecde92ba2ab3d36171109693"
+      "bytes": 1816,
+      "sha256": "38b7dad2e504c8a6f2008ec0bfe3b2245fea282078713f7dceac2ce980316b51"
     },
     {
       "path": "claude/LICENSE",
@@ -47,8 +42,8 @@
     },
     {
       "path": "claude/README.md",
-      "bytes": 7042,
-      "sha256": "629944be7ed34b87b61f62c69136ad9a89da80fbac28271987620264ac956879"
+      "bytes": 7882,
+      "sha256": "db10ebd4ef82337a4faa9be4dd189af1ce09b7c17b93aef528f1bcb4a0c2b7c1"
     },
     {
       "path": "claude/assets/logo-mark-square.png",
@@ -57,59 +52,13 @@
     },
     {
       "path": "claude/skills/migrate-site/SKILL.md",
-      "bytes": 14962,
-      "sha256": "65e51e00a938e5a199a44308cb3bccb53c68fd824eb1843445a0263ed0b464b5"
+      "bytes": 17894,
+      "sha256": "c340481deaa7b506b82e40f10468427cdc142664db03cb9f2288ff4c49fec21c"
     },
     {
       "path": "claude/skills/publish-site/SKILL.md",
-      "bytes": 13813,
-      "sha256": "f45d99bb0975e387caebefc867a0e3c5434653158bcfefb8afd8f3d87659a463"
-    },
-    {
-      "path": "openai/CHANGELOG.md",
-      "bytes": 5796,
-      "sha256": "430a7ea23663a858da282689f217daf5bdb91fbddc0c3f95cab4e31834a8a493"
-    },
-    {
-      "path": "openai/EXPORT.json",
-      "bytes": 1837,
-      "sha256": "e1979b7873ef50b72fc772066e28e95c298529101a0ccbeb3f35c507a35a0386"
-    },
-    {
-      "path": "openai/LICENSE",
-      "bytes": 1460,
-      "sha256": "c08fefe32fe2718592ebb89b401fdfd3fc42fdc52eefad32fd28d78808cda196"
-    },
-    {
-      "path": "openai/README.md",
-      "bytes": 6527,
-      "sha256": "ed62e30f20dcb605676db071059974af0059a900ab4709125cd9c759f4a858df"
-    },
-    {
-      "path": "openai/assets/logo-mark-square.png",
-      "bytes": 5596,
-      "sha256": "6a028cbd7c3bf29246d6b0813feff9e697ae11d3ff200759066075a28e4bacfe"
-    },
-    {
-      "path": "openai/mcp.json",
-      "bytes": 379,
-      "sha256": "3b99776f4096f3aed01630aee0322d54863add14c4961bca1fff867a228e6b88"
-    },
-    {
-      "path": "openai/plugin.json",
-      "bytes": 10297,
-      "sha256": "cbf0ab0ac45ed00d349f2b20bbf10779741ab693b4c052f97e211ab0c07ef6e5"
-    },
-    {
-      "path": "openai/skills/migrate-site/SKILL.md",
-      "bytes": 14962,
-      "sha256": "65e51e00a938e5a199a44308cb3bccb53c68fd824eb1843445a0263ed0b464b5"
-    },
-    {
-      "path": "openai/skills/publish-site/SKILL.md",
-      "bytes": 13813,
-      "sha256": "f45d99bb0975e387caebefc867a0e3c5434653158bcfefb8afd8f3d87659a463"
+      "bytes": 16597,
+      "sha256": "6ade9c1d09ab180be120162999c4720f44b449ec99b64959e745bb0f63c648bd"
     }
-  ],
-  "inventory_note": "All public payload files, including child EXPORT.json inventories, except this root EXPORT.json are enumerated; Git metadata is excluded."
+  ]
 }

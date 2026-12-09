@@ -1,32 +1,27 @@
 {
-  "generator": "codepress-sites-public-source/v1",
+  "generator": "codepress-sites-distribution/v1",
   "format": "claude",
-  "version": "0.2.2",
-  "source_revision": "46edfcbaca1c120c9b5cc9ee45ec0241d3b8adae",
-  "canonical_source_inputs_sha256": "77859c780ac78a8a9985d6e234e5e38e65ca830dedcb0c4b45c3c0ae943b1a5a",
-  "note": "Public source export with directory-only Claude manifest icon/privacy metadata and the existing unmodified 512px brand PNG. README and inventory adapted for standalone setup. Canonical revision and input hash are provenance, not identity with the delivered full ZIP; those archives are unchanged. No backend, private history or review-state records.",
+  "version": "0.2.7",
+  "source_revision": "4f903018bc78fbfc11375992390d15f0d490b5b4",
+  "source_revision_note": "Checkout anchor only; input hashes identify actual worktree bytes. Rebuild at the final committed head for submission.",
+  "source_inputs_sha256": "b4851f4c3e787297cb99f32c55a7d4fddd37f72a4bf8192a5e391d5033239af0",
   "license": "MIT; exported materials only; no trademark rights",
-  "inventory_note": "All payload files except this EXPORT.json are enumerated.",
+  "inventory_note": "All payload files except this EXPORT.json are enumerated below.",
   "files": [
     {
       "path": ".claude-plugin/icon.png",
-      "bytes": 13081,
-      "sha256": "9cebfc1f18b4eaeb4452a3b7bc5fdbb4c437e0d59b066c22376a37d383eacafb"
+      "bytes": 15911,
+      "sha256": "ea1470bdf88b97ba609cbb070fcf83c6f3f12c120599c7554d6c4cf9c7dd4f57"
     },
     {
       "path": ".claude-plugin/plugin.json",
-      "bytes": 563,
-      "sha256": "8348d4677ebda6b6765e3c7e7c06dda1f2f563a944719072a5b18798664242c7"
-    },
-    {
-      "path": ".mcp.json",
-      "bytes": 130,
-      "sha256": "e48fd27822abe8c8c0b0f904df9c1a7a9342505bcc44365d0247fdc88097d804"
+      "bytes": 604,
+      "sha256": "89eead0a826a34570032f7ec2939676416b3d4f32fd2377d6de6a975310d6676"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5796,
-      "sha256": "430a7ea23663a858da282689f217daf5bdb91fbddc0c3f95cab4e31834a8a493"
+      "bytes": 9784,
+      "sha256": "6c3779b7fdbfdaefc60154acacd9b418db553a4ddda7628d404e1a436baf2a23"
     },
     {
       "path": "LICENSE",
@@ -35,8 +30,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7042,
-      "sha256": "629944be7ed34b87b61f62c69136ad9a89da80fbac28271987620264ac956879"
+      "bytes": 7882,
+      "sha256": "db10ebd4ef82337a4faa9be4dd189af1ce09b7c17b93aef528f1bcb4a0c2b7c1"
     },
     {
       "path": "assets/logo-mark-square.png",
@@ -45,13 +40,13 @@
     },
     {
       "path": "skills/migrate-site/SKILL.md",
-      "bytes": 14962,
-      "sha256": "65e51e00a938e5a199a44308cb3bccb53c68fd824eb1843445a0263ed0b464b5"
+      "bytes": 17894,
+      "sha256": "c340481deaa7b506b82e40f10468427cdc142664db03cb9f2288ff4c49fec21c"
     },
     {
       "path": "skills/publish-site/SKILL.md",
-      "bytes": 13813,
-      "sha256": "f45d99bb0975e387caebefc867a0e3c5434653158bcfefb8afd8f3d87659a463"
+      "bytes": 16597,
+      "sha256": "6ade9c1d09ab180be120162999c4720f44b449ec99b64959e745bb0f63c648bd"
     }
   ]
 }

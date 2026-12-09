@@ -34,11 +34,6 @@
       "sha256": "db10ebd4ef82337a4faa9be4dd189af1ce09b7c17b93aef528f1bcb4a0c2b7c1"
     },
     {
-      "path": "assets/logo-mark-square.png",
-      "bytes": 5596,
-      "sha256": "6a028cbd7c3bf29246d6b0813feff9e697ae11d3ff200759066075a28e4bacfe"
-    },
-    {
       "path": "skills/migrate-site/SKILL.md",
       "bytes": 17894,
       "sha256": "c340481deaa7b506b82e40f10468427cdc142664db03cb9f2288ff4c49fec21c"

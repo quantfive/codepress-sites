@@ -32,8 +32,8 @@
     },
     {
       "path": "claude/EXPORT.json",
-      "bytes": 1816,
-      "sha256": "38b7dad2e504c8a6f2008ec0bfe3b2245fea282078713f7dceac2ce980316b51"
+      "bytes": 1654,
+      "sha256": "8e342a209d3186c452261e1ec78dd27777dd90a57daabdcdca86e0474c692f77"
     },
     {
       "path": "claude/LICENSE",
@@ -44,11 +44,6 @@
       "path": "claude/README.md",
       "bytes": 7882,
       "sha256": "db10ebd4ef82337a4faa9be4dd189af1ce09b7c17b93aef528f1bcb4a0c2b7c1"
-    },
-    {
-      "path": "claude/assets/logo-mark-square.png",
-      "bytes": 5596,
-      "sha256": "6a028cbd7c3bf29246d6b0813feff9e697ae11d3ff200759066075a28e4bacfe"
     },
     {
       "path": "claude/skills/migrate-site/SKILL.md",

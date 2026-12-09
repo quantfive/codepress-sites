@@ -21,6 +21,24 @@ for installation and the full workflow.
 The CodePress app in ChatGPT is published separately and is not built from this
 repository.
 
+## What the tools can change
+
+- **Publish:** `publish_guest_site` and `publish_website` make a site publicly
+  visible on the internet; `update_app_content` and `update_app` can republish
+  new content or unpublish an App.
+- **Delete:** `delete_guest_site` takes a site offline and schedules its stored
+  files for deletion. It needs the site's private manage key and an explicit
+  request from you.
+- **Change access:** `claim_guest_site` moves an earlier site into your account,
+  after which only your account's App permissions can change it; `update_app`
+  can change who in your workspace can open an App (the whole workspace or
+  specific people) and rename it.
+- **Send:** `request_guest_site_manage_link` emails a new private Manage link for
+  an earlier site to the address saved when it was made, at most once an hour.
+  No other tool sends messages.
+
+No tool takes payment, buys anything or changes your CodePress plan.
+
 ## Supported content
 
 The service hosts static HTML, CSS and browser JavaScript, or the static output

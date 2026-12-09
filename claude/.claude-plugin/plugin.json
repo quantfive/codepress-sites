@@ -10,6 +10,7 @@
   },
   "homepage": "https://codepress.dev",
   "license": "MIT",
+  "privacyPolicyUrl": "https://codepress.dev/privacy",
   "keywords": [
     "websites",
     "static-hosting",

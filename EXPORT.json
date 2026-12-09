@@ -17,13 +17,13 @@
     },
     {
       "path": "claude/.claude-plugin/icon.png",
-      "bytes": 15911,
-      "sha256": "ea1470bdf88b97ba609cbb070fcf83c6f3f12c120599c7554d6c4cf9c7dd4f57"
+      "bytes": 13081,
+      "sha256": "9cebfc1f18b4eaeb4452a3b7bc5fdbb4c437e0d59b066c22376a37d383eacafb"
     },
     {
       "path": "claude/.claude-plugin/plugin.json",
-      "bytes": 604,
-      "sha256": "89eead0a826a34570032f7ec2939676416b3d4f32fd2377d6de6a975310d6676"
+      "bytes": 659,
+      "sha256": "4fe58bc0fe391a47f33e59178eb121a67022fecb61307ae1d6a67696bfb6a462"
     },
     {
       "path": "claude/CHANGELOG.md",
@@ -33,7 +33,7 @@
     {
       "path": "claude/EXPORT.json",
       "bytes": 1654,
-      "sha256": "8e342a209d3186c452261e1ec78dd27777dd90a57daabdcdca86e0474c692f77"
+      "sha256": "982a55f6fb40a6472e7ab0af7541ec57a4fb9b5705d4f946e995210be954e77e"
     },
     {
       "path": "claude/LICENSE",
